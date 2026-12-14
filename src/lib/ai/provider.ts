@@ -4,6 +4,9 @@ import type { LanguageModel } from "ai"
 
 export type ProviderName = "openai" | "anthropic"
 
+// The chat coaches a decision through a game, so OpenAI runs its reasoning model by default.
+export const DEFAULT_OPENAI_MODEL = "gpt-6.3-astra"
+
 export function configuredProvider(): ProviderName | null {
   const requested = process.env.AI_PROVIDER
   const openaiKey = process.env.OPENAI_API_KEY
@@ -17,7 +20,7 @@ export function configuredProvider(): ProviderName | null {
 
 export function languageModel(): LanguageModel | null {
   const provider = configuredProvider()
-  if (provider === "openai") return openai(process.env.OPENAI_MODEL || "gpt-5.4")
+  if (provider === "openai") return openai(process.env.OPENAI_MODEL || DEFAULT_OPENAI_MODEL)
   if (provider === "anthropic") return anthropic(process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5")
   return null
 }

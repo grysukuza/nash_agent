@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "lint": "eslint",
-    "test": "tsx --test src/lib/game/solve.test.ts"
+    "test": "tsx --test src/lib/game/solve.test.ts src/lib/ai/chat-admission.test.ts src/lib/ai/chat-history.test.ts src/lib/ai/chat-handler.test.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.70",

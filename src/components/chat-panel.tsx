@@ -3,6 +3,8 @@
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport, type UIMessage } from "ai"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { compactChatHistory } from "@/lib/ai/chat-history"
+import { MAX_CHAT_USER_TEXT_CHARS } from "@/lib/ai/chat-limits"
 import type { Game } from "@/lib/game/types"
 
 function messageText(message: UIMessage): string {
@@ -22,6 +24,15 @@ function LiveChat({ game, provider }: { game: Game; provider: string | null }) {
       new DefaultChatTransport({
         api: "/api/chat",
         body: { game },
+        prepareSendMessagesRequest: ({ body, id, messageId, messages, trigger }) => ({
+          body: {
+            ...body,
+            id,
+            messageId,
+            messages: compactChatHistory(messages),
+            trigger,
+          },
+        }),
       }),
     [game],
   )
@@ -70,6 +81,7 @@ function LiveChat({ game, provider }: { game: Game; provider: string | null }) {
       </label>
       <textarea
         id="nash-chat"
+        maxLength={MAX_CHAT_USER_TEXT_CHARS}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         rows={3}

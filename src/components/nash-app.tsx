@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ChatPanel } from "@/components/chat-panel"
+import { MAX_GAME_CONTEXT_CHARS, MAX_GAME_NAME_CHARS } from "@/lib/ai/chat-limits"
 import { blankGame, prisonersDilemma } from "@/lib/game/examples"
 import { actionName, describeOthers, describeProfile, percent, playerName } from "@/lib/game/format"
 import { solve } from "@/lib/game/solve"
@@ -145,6 +146,7 @@ function FrameStep({ game, setGame }: { game: Game; setGame: (game: Game) => voi
         <span className="text-sm text-muted">Short title</span>
         <input
           className={fieldClassName()}
+          maxLength={MAX_GAME_NAME_CHARS}
           value={game.title}
           onChange={(event) => setGame({ ...game, title: event.target.value })}
         />
@@ -153,6 +155,7 @@ function FrameStep({ game, setGame }: { game: Game; setGame: (game: Game) => voi
         <span className="text-sm text-muted">What are you deciding?</span>
         <textarea
           className={fieldClassName()}
+          maxLength={MAX_GAME_CONTEXT_CHARS}
           rows={4}
           value={game.decision}
           onChange={(event) => setGame({ ...game, decision: event.target.value })}
@@ -162,6 +165,7 @@ function FrameStep({ game, setGame }: { game: Game; setGame: (game: Game) => voi
         <span className="text-sm text-muted">What happens if you do nothing?</span>
         <textarea
           className={fieldClassName()}
+          maxLength={MAX_GAME_CONTEXT_CHARS}
           rows={3}
           value={game.doNothing}
           onChange={(event) => setGame({ ...game, doNothing: event.target.value })}
@@ -221,6 +225,7 @@ function PlayersStep({ game, setGame }: { game: Game; setGame: (game: Game) => v
             <span className="text-sm text-muted">Name</span>
             <input
               className={fieldClassName()}
+              maxLength={MAX_GAME_NAME_CHARS}
               value={player.name}
               onChange={(event) => update(player.id, event.target.value)}
             />
@@ -287,6 +292,7 @@ function ActionsStep({ game, setGame }: { game: Game; setGame: (game: Game) => v
                   <span className="text-sm text-muted">Action</span>
                   <input
                     className={fieldClassName()}
+                    maxLength={MAX_GAME_NAME_CHARS}
                     value={action.label}
                     onChange={(event) => rename(action.id, event.target.value)}
                   />
@@ -362,6 +368,7 @@ function TimingStep({ game, setGame }: { game: Game; setGame: (game: Game) => vo
         <span className="text-sm text-muted">What does each player know when they choose?</span>
         <textarea
           className={fieldClassName()}
+          maxLength={MAX_GAME_CONTEXT_CHARS}
           rows={4}
           value={game.information}
           onChange={(event) => setGame({ ...game, information: event.target.value })}
